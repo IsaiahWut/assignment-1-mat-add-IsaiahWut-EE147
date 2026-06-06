@@ -1,0 +1,47 @@
+Answer the following questions:
+Isaiah Alcayde
+ialca006@ucr.edu
+
+------------------------------------------------------------------------------------------------------------
+
+1. How many total thread blocks do we use?
+totalThreadBlocks = blocksPerRow * blocksPerCol. 
+The general formula for totalNumOfBlocks is total Elements/ThreadsPerBlock.
+
+blocksPerRow = totalRowElements / ThreadsPerBlock;
+             = 1000 / 16 = ceiling(62.5) = 63
+
+
+blocksPerCol = totalColElements / ThreadsPerBlock;
+             = 1000 / 16 = ceiling(62.5) = 63
+
+totalThreadBlocks = 63 * 63 = 3,969 total thread blocks we use.
+
+------------------------------------------------------------------------------------------------------------
+
+
+2. Are all thread blocks full? That is, do all threads in the thread block have data to operate on?
+Not all the threads in the thread block have data to operate on.
+We have 63 blocks and 16 threads per block. 63 * 16 = 1008 total Elements
+
+In our matrix we only have 1000 elements per row and column. Therefore that means there are 8 remainder 
+threads that do not have data to operate on. 1008 - 1000 = 8 remainder threads.
+
+
+------------------------------------------------------------------------------------------------------------
+
+
+3. How can this basic Matrix Addition program be improved, i.e. what changes do you think can be made to speed up the code? Try out some of your ideas and note down your observations.
+
+One change that I can make to speed up the code would be to increase the TILE_SIZE variable. 
+I changed the variable from 16 to 32. I noticed that this increased the speed of the code. 
+This increased the old 256 threads per block to 1024 threads per block (32 * 32).
+
+The launch speed of the kernel when the TILE_SIZE = 16 was 
+    Launching kernel...0.093365 s
+
+The launch speed of the kernel when the TILE_SIZE = 32 was 
+    Launching kernel...0.004226 s
+
+There is a big jump in speed due to the increased block size dimension of 32*32. The size of the matrix would also affect the speed of the code. Smaller problem
+size could lead to faster performance because of less total elements.
